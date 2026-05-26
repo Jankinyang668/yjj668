@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鲜优商城 - 新鲜食材送到家</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 44px 10px 18px;
+            border: none;
+            border-radius: 24px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+        }
+
+        .search-bar input::placeholder {
+            color: #999;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #27ae60;
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .search-bar button:hover {
+            background: #219a52;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+
+        .header-actions a:hover {
+            opacity: 1;
+        }
+
+        /* ===== Banner ===== */
+        .banner {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 24px;
+        }
+
+        .banner-inner {
+            background: linear-gradient(135deg, #e8f8f0 0%, #d5f5e3 50%, #abebc6 100%);
+            border-radius: 16px;
+            padding: 40px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner-text h1 {
+            font-size: 28px;
+            color: #1e8449;
+            margin-bottom: 8px;
+        }
+
+        .banner-text p {
+            font-size: 16px;
+            color: #27ae60;
+            opacity: 0.85;
+        }
+
+        .banner-badge {
+            background: #27ae60;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 16px;
+        }
+
+        .banner-emoji {
+            font-size: 80px;
+            position: relative;
+            top: -5px;
+        }
+
+        /* ===== Categories ===== */
+        .categories {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 24px;
+        }
+
+        .category-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-btn:hover {
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .category-btn.active {
+            background: #27ae60;
+            border-color: #27ae60;
+            color: white;
+        }
+
+        /* ===== Products Grid ===== */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 22px;
+            background: #27ae60;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 14px 16px 18px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            background: #e8f8f0;
+            color: #27ae60;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #222;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .product-price span {
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .product-unit {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .add-cart-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .add-cart-btn:hover {
+            background: #219a52;
+            transform: scale(1.1);
+        }
+
+        /* ===== Modal ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.06);
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0,0,0,0.12);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .modal-body {
+            padding: 24px 28px 28px;
+        }
+
+        .modal-tag {
+            display: inline-block;
+            background: #e8f8f0;
+            color: #27ae60;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .modal-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .meta-item strong {
+            color: #333;
+        }
+
+        .modal-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .modal-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .modal-price span {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .modal-cart-btn {
+            padding: 12px 36px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-cart-btn:hover {
+            background: #219a52;
+            transform: scale(1.03);
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #333;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: #2c3e50;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 0;
+                flex-basis: 100%;
+            }
+
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+                padding: 28px 24px;
+            }
+
+            .banner-text h1 {
+                font-size: 22px;
+            }
+
+            .banner-emoji {
+                font-size: 56px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+
+            .product-img {
+                height: 150px;
+            }
+
+            .modal-img {
+                height: 220px;
+            }
+        }
+
+        /* ===== No Results ===== */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-results-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .no-results p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <span class="logo-icon">🛒</span>
+                <span>鲜优商城</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜索新鲜食材..." oninput="filterProducts()">
+                <button onclick="filterProducts()">🔍</button>
+            </div>
+            <div class="header-actions">
+                <a href="#">🏠 首页</a>
+                <a href="#">❤️ 收藏</a>
+                <a href="#">📦 订单</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="banner-inner">
+            <div class="banner-text">
+                <h1>🌿 每日新鲜 直达餐桌</h1>
+                <p>精选优质食材，产地直供，当日配送</p>
+                <div class="banner-badge">新用户首单立减 ¥20</div>
+            </div>
+            <div class="banner-emoji">🥦🍎🥩</div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="categories">
+        <div class="category-bar" id="categoryBar">
+            <button class="category-btn active" onclick="setCategory('all', this)">🏪 全部</button>
+            <button class="category-btn" onclick="setCategory('fruit', this)">🍎 水果</button>
+            <button class="category-btn" onclick="setCategory('vegetable', this)">🥬 蔬菜</button>
+            <button class="category-btn" onclick="setCategory('meat', this)">🥩 肉类</button>
+            <button class="category-btn" onclick="setCategory('seafood', this)">🦐 海鲜</button>
+            <button class="category-btn" onclick="setCategory('dairy', this)">🥛 乳品</button>
+            <button class="category-btn" onclick="setCategory('grain', this)">🍞 粮油</button>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div class="products-section">
+        <div class="section-title" id="sectionTitle">全部商品</div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="no-results" id="noResults" style="display:none;">
+            <div class="no-results-icon">🔍</div>
+            <p>没有找到相关商品，换个关键词试试吧~</p>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <img class="modal-img" id="modalImg" src="" alt="">
+            <div class="modal-body">
+                <div class="modal-tag" id="modalTag"></div>
+                <h2 class="modal-name" id="modalName"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-meta">
+                    <div class="meta-item">📦 产地：<strong id="modalOrigin"></strong></div>
+                    <div class="meta-item">⚖️ 规格：<strong id="modalSpec"></strong></div>
+                    <div class="meta-item">🚚 配送：<strong id="modalDelivery"></strong></div>
+                </div>
+                <div class="modal-price-row">
+                    <div class="modal-price" id="modalPrice"></div>
+                    <button class="modal-cart-btn" onclick="addToCart()">🛒 加入购物车</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 鲜优商城 — 新鲜食材，品质生活 | <a href="#">关于我们</a> | <a href="#">联系客服</a> | <a href="#">隐私政策</a></p>
+    </footer>
+
+    <script>
+        // ===== Product Data =====
+        const products = [
+            {
+                id: 1,
+                name: '红富士苹果',
+                desc: '山东烟台红富士，果肉细腻多汁，甜度高达15°以上',
+                price: 29.9,
+                unit: '500g',
+                category: 'fruit',
+                tag: '当季热卖',
+                origin: '山东烟台',
+                spec: '500g/份（约4-5个）',
+                delivery: '冷链配送',
+                img: 'images/apple.jpg'
+            },
+            {
+                id: 2,
+                name: '挪威三文鱼刺身',
+                desc: '挪威进口冰鲜三文鱼，口感细腻鲜美，适合刺身和寿司',
+                price: 89.9,
+                unit: '250g',
+                category: 'seafood',
+                tag: '进口精选',
+                origin: '挪威',
+                spec: '250g/盒',
+                delivery: '全程冷链',
+                img: 'images/salmon.jpg'
+            },
+            {
+                id: 3,
+                name: '鲜牛奶',
+                desc: '优质牧场直供鲜牛奶，巴氏杀菌保留营养，口感醇厚',
+                price: 15.8,
+                unit: '1L',
+                category: 'dairy',
+                tag: '每日必选',
+                origin: '内蒙古',
+                spec: '1L/瓶',
+                delivery: '冷藏配送',
+                img: 'images/milk.jpg'
+            },
+            {
+                id: 4,
+                name: '法式手工面包',
+                desc: '传统法式工艺烘焙，外酥里软，麦香浓郁，无添加',
+                price: 18.5,
+                unit: '个',
+                category: 'grain',
+                tag: '手工现做',
+                origin: '本地烘焙',
+                spec: '约350g/个',
+                delivery: '当日送达',
+                img: 'images/bread.jpg'
+            },
+            {
+                id: 5,
+                name: '鲜活基围虾',
+                desc: '活体基围虾，肉质Q弹紧实，白灼椒盐皆美味',
+                price: 59.9,
+                unit: '500g',
+                category: 'seafood',
+                tag: '鲜活到家',
+                origin: '广东湛江',
+                spec: '500g/份（约20-25只）',
+                delivery: '活体配送',
+                img: 'images/shrimp.jpg'
+            },
+            {
+                id: 6,
+                name: '有机蔬菜礼盒',
+                desc: '精选当季有机蔬菜，西兰花、胡萝卜、彩椒组合装',
+                price: 39.9,
+                unit: '盒',
+                category: 'vegetable',
+                tag: '有机认证',
+                origin: '云南昆明',
+                spec: '约1kg/盒',
+                delivery: '冷链配送',
+                img: 'images/vegetables.jpg'
+            },
+            {
+                id: 7,
+                name: '鲜榨NFC橙汁',
+                desc: '非浓缩还原鲜榨橙汁，保留天然维C，口感清新',
+                price: 22.8,
+                unit: '1L',
+                category: 'fruit',
+                tag: 'NFC鲜榨',
+                origin: '江西赣州',
+                spec: '1L/瓶',
+                delivery: '冷藏配送',
+                img: 'images/juice.jpg'
+            },
+            {
+                id: 8,
+                name: '农家土鸡蛋',
+                desc: '散养土鸡所产，蛋黄饱满金黄，营养价值高',
+                price: 32.0,
+                unit: '30枚',
+                category: 'dairy',
+                tag: '农家直供',
+                origin: '贵州山区',
+                spec: '30枚/盒',
+                delivery: '防震包装',
+                img: 'images/eggs.jpg'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentProduct = null;
+
+        // ===== Render Products =====
+        function renderProducts(list) {
+            const grid = document.getElementById('productsGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            grid.innerHTML = list.map(p => `
+                <div class="product-card" onclick="openDetail(${p.id})">
+                    <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy">
+                    <div class="product-info">
+                        <span class="product-tag">${p.tag}</span>
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-bottom">
+                            <div>
+                                <span class="product-price"><span>¥</span>${p.price.toFixed(1)}</span>
+                                <span class="product-unit">/${p.unit}</span>
+                            </div>
+                            <button class="add-cart-btn" onclick="event.stopPropagation(); quickAdd('${p.name}')" title="加入购物车">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== Category Filter =====
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const titleMap = {
+                all: '全部商品',
+                fruit: '🍎 新鲜水果',
+                vegetable: '🥬 时令蔬菜',
+                meat: '🥩 优质肉类',
+                seafood: '🦐 海鲜水产',
+                dairy: '🥛 乳品蛋类',
+                grain: '🍞 粮油面点'
+            };
+            document.getElementById('sectionTitle').textContent = titleMap[cat] || '全部商品';
+            filterProducts();
+        }
+
+        // ===== Search Filter =====
+        function filterProducts() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            let filtered = products;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            if (keyword) {
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(keyword) ||
+                    p.desc.toLowerCase().includes(keyword) ||
+                    p.tag.toLowerCase().includes(keyword)
+                );
+            }
+
+            renderProducts(filtered);
+        }
+
+        // ===== Detail Modal =====
+        function openDetail(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            currentProduct = p;
+
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalTag').textContent = p.tag;
+            document.getElementById('modalName').textContent = p.name;
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalOrigin').textContent = p.origin;
+            document.getElementById('modalSpec').textContent = p.spec;
+            document.getElementById('modalDelivery').textContent = p.delivery;
+            document.getElementById('modalPrice').innerHTML = `<span>¥</span>${p.price.toFixed(1)}<span style="font-size:14px;color:#999;font-weight:400;margin-left:6px">/${p.unit}</span>`;
+
+            document.getElementById('modalOverlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('modalOverlay').classList.remove('show');
+            document.body.style.overflow = '';
+            currentProduct = null;
+        }
+
+        // ===== Add to Cart =====
+        function addToCart() {
+            if (currentProduct) {
+                showToast(`✅ 已将「${currentProduct.name}」加入购物车`);
+            }
+        }
+
+        function quickAdd(name) {
+            showToast(`✅ 已将「${name}」加入购物车`);
+        }
+
+        // ===== Toast =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // ===== Keyboard =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ===== Init =====
+        renderProducts(products);
+    </script>
+
+</body>
+</html>
